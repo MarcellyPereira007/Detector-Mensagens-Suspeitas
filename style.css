@@ -77,18 +77,26 @@ header {
     border-radius: 10px;
     background-color: black;
     color: white;
+    font-weight: bold;
+}
+
+.div_mensagem {
+    width: 80%;
+    margin-top: 20px;
 }
 
 .analise {
     display: flex;
     flex-direction: column; 
     justify-content: center;
+    width: 100%;
 }
 
 .respostas {
     display: flex;
     flex-direction: row;
     width: 100%;
+    justify-content: space-between;
 }
 
 .resultado {
@@ -98,6 +106,7 @@ header {
 
 .pergunta {
     font-weight: bold;
+    justify-content: left;
 }
 
 .mensagem {

@@ -125,12 +125,12 @@
 
     //Mostrar a quarta letra da mensagem (posição 3)
     function quartaLetra(textoDigitado){
-        return textoDigitado[3] || "Texto curto demais para essa verificação";
+        return textoDigitado[3];
     }
 
     //Mostrar a primeira letra da mensagem
     function primeiraLetra(textoDigitado) {
-        return textoDigitado[0] || "Digite uma mensagem válida";
+        return textoDigitado[0];
     }
 
     //Mostrar a última letra da mensagem
@@ -178,7 +178,7 @@
     function ondeBob(textoDigitado) {
         let texto = addEspacosRedor(textoDigitado);
 
-        return texto.indexOf(' BOB ') - 1;
+        return texto.indexOf(' BOB ');
     }
 
     //Mostrar a mensagem totalmente em MAIÚSCULO
@@ -210,20 +210,21 @@
     function analisar() {
         // Pega a mensagem bruta
         let mensagem = ipt_mensagem.value;
+        let mensagembruta = ipt_mensagem.value;
 
         // Tira os espaços "inúteis"
         mensagem = semEspacosRedor(mensagem);
 
         // Pegar todos os resultados
-        let varTamanhoMensagem = tamanhoMensagem(mensagem);
+        let varTamanhoMensagem = tamanhoMensagem(mensagembruta);
         let varComecaEu = comecaEu(mensagem);
         let varTerminaCom = terminaCom(mensagem);
         let varTerminaBr = terminaBr(mensagem);
-        let varQuartaLetra = quartaLetra(mensagem);
-        let varPrimeiraLetra = primeiraLetra(mensagem);
-        let varUltimaLetra = ultimaLetra(mensagem);
-        let varTemBob = temBob(mensagem);
-        let varOndeBob = ondeBob(mensagem);
+        let varQuartaLetra = quartaLetra(mensagembruta);
+        let varPrimeiraLetra = primeiraLetra(mensagembruta);
+        let varUltimaLetra = ultimaLetra(mensagembruta);
+        let varTemBob = temBob(mensagembruta);
+        let varOndeBob = ondeBob(mensagembruta);
         let varMensagemMaiuscula = mensagemMaiuscula(mensagem);
         let varMensagemMinuscula = mensagemMinuscula(mensagem);
 
@@ -236,56 +237,115 @@
         if (mensagem == ""){
             alert("Digite uma mensagem válida");
         }
+        else {
+            //Se a mensagem tiver menos de 10 caracteres, exiba:
+            //Mensagem muito curta para análise.
+            if (varTamanhoMensagem < 10){
+                alert("Mensagem muito curta para análise");
+            }
 
-        //Se a mensagem tiver menos de 10 caracteres, exiba:
-        //Mensagem muito curta para análise.
-        else if (varTamanhoMensagem < 10){
-            alert("Mensagem muito curta para análise");
+            //Se a mensagem contiver a palavra "bob", exiba:
+            //Atenção: usuário Bob mencionado na mensagem.
+            if (varTemBob == true) {
+                alert("Usuário Bob mencionado na mensagem");
+            }
+
+            //Se a mensagem terminar com .com ou .br, exiba:
+            //A mensagem contém um possível link.
+            if (varTerminaCom == true || varTerminaBr == true) {
+                alert("A mensagem contém um possível link.");
+            }
+
+            //Se a mensagem possuir a palavra "promoção" ou "grátis", exiba:
+            //Possível mensagem de spam detectada.
+
+            if (varTemGratis == true || varTemPromocao == true) {
+                alert("Possível mensagem de spam detectada.");
+            }
+
+            //Se a mensagem começar com "Eu", exiba:
+            //A mensagem parece estar escrita em primeira pessoa.
+            if (varComecaEu == true) {
+                alert("A mensagem parece estar escrita em primeira pessoa.");
+            }
         }
 
-        //Se a mensagem contiver a palavra "bob", exiba:
-        //Atenção: usuário Bob mencionado na mensagem.
-        else if (varTemBob == true) {
-            alert("Usuário Bob mencionado na mensagem");
-        }
-
-        //Se a mensagem terminar com .com ou .br, exiba:
-        //A mensagem contém um possível link.
-        else if (varTerminaCom == true || varTerminaBr == true) {
-            alert("A mensagem contém um possível link.");
-        }
-
-        //Se a mensagem possuir a palavra "promoção" ou "grátis", exiba:
-        //Possível mensagem de spam detectada.
-
-        else if (varTemGratis == true || varTemPromocao == true) {
-            alert("Possível mensagem de spam detectada.");
-        }
-
-        //Se a mensagem começar com "Eu", exiba:
-        //A mensagem parece estar escrita em primeira pessoa.
-        else if (varComecaEu == true) {
-            alert("A mensagem parece estar escrita em primeira pessoa.");
-        }
+        
 
         // Exibir e enviar pra div referente
-        tamanho_mensagem.innerHTML = varTamanhoMensagem;
+        // Exibir quantos caracteres tem na mensagem
+        tamanho_mensagem.innerHTML = `A mensagem tem ${varTamanhoMensagem} caracteres com os espaços e ${mensagem.replaceAll(" ", "").length} sem contar os espaços`;
 
-        comeca_eu.innerHTML = varComecaEu;
+        // Exibir se começa com eu ou não
+        if (varComecaEu == false){
+            comeca_eu.innerHTML = `A mensagem não inicia com "Eu"`;
+        } else {
+            comeca_eu.innerHTML = `A mensagem inicia com "Eu"`;
+        }
 
-        termina_com.innerHTML = varTerminaCom;
+        // Exibir se termina com .com
+        if (varTerminaCom == false){
+            termina_com.innerHTML = `A mensagem não termina com ".com"`;
+        } else {
+            termina_com.innerHTML = `A mensagem termina com ".com"`;
+        }
 
-        termina_br.innerHTML = varTerminaBr;
+        // Exibir se termina com .br
+        if (varTerminaBr == false){
+            termina_br.innerHTML = `A mensagem não termina com ".br"`;
+        } else {
+            termina_br.innerHTML = `A mensagem termina com ".br"`;
+        }
 
-        quarto_caractere.innerHTML = varQuartaLetra;
+        // Exibir qual o quarto caractere
+        // Se for vazio ele diz que não dá pra verificar
+        if (varQuartaLetra == undefined) {
+            quarto_caractere.innerHTML = `Texto curto demais para essa verificação`;
+        } else {
+            if (varQuartaLetra == " ") {
+                quarto_caractere.innerHTML = `O quarto caractere é &nbsp;<b>um espaço</b>`;
+            } else {
+                quarto_caractere.innerHTML = `O quarto caractere é &nbsp;<b>${varQuartaLetra}</b>`;
+            }
+        }
 
-        primeira_letra.innerHTML = varPrimeiraLetra;
+        // Exibir o primeiro caractere
+        if (varPrimeiraLetra == undefined) {
+            primeira_letra.innerHTML = `Digite uma mensagem válida`;
+        } else {
+            if (varPrimeiraLetra == " ") {
+                primeira_letra.innerHTML = `O primeiro caractere é &nbsp;<b>um espaço</b>`;
+            }
+            else {
+                primeira_letra.innerHTML = `O primeiro caractere é &nbsp;<b>${varPrimeiraLetra}</b>`;
+            }
+        }
 
-        ultima_letra.innerHTML = varUltimaLetra;
+        // Exibir último caractere
+        if (varUltimaLetra == undefined) {
+            ultima_letra.innerHTML = `Digite uma mensagem válida`;
+        } else {
+            if (varUltimaLetra == " ") {
+                ultima_letra.innerHTML = `O último caractere é &nbsp;<b>um espaço</b>`;
+            }
+            else {
+                ultima_letra.innerHTML = `O último caractere é &nbsp;<b>${varUltimaLetra}</b>`;
+            }
+        }
 
-        tem_bob.innerHTML = varTemBob;
+        // Exibir se tem "Bob"
+        if (varTemBob == false){
+            tem_bob.innerHTML = `Bob não foi mencionado nessa mensagem`;
+        } else {
+            tem_bob.innerHTML = `Bob foi mencionado nessa mensagem`;
+        }
 
-        onde_bob.innerHTML = varOndeBob;
+        // Onde está bob na mensagem
+        if (varOndeBob < 0 ){
+            onde_bob.innerHTML = `Como não foi mencionado, não é possível localizar`;
+        } else {
+            onde_bob.innerHTML = `Bob foi mencionado no índice &nbsp;<b>${varOndeBob}</b>`;
+        }
 
         mensagem_caps.innerHTML = varMensagemMaiuscula;
 
@@ -293,10 +353,7 @@
 
         mensagem_formatada.innerHTML = mensagem;
 
-
+        // Exibir o resultado
         document.getElementById("div_mensagem").style.display = "block";
-
     }
-
-
 </script>
