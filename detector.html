@@ -90,7 +90,7 @@
 
                 </div>
 
-                <div class="classificacao"></div>
+                <div class="classificacao" id="div_classificacao"></div>
             </div>
 
         </div>
@@ -110,17 +110,17 @@
 
     //Informar se a mensagem começa com a palavra "Eu"
     function comecaEu(textoDigitado) {
-        return textoDigitado.startsWith('Eu ');
+        return textoDigitado.toUpperCase().startsWith('EU ');
     }
 
     //Informar se a mensagem termina com ".com"
     function terminaCom(textoDigitado) {
-        return textoDigitado.endsWith('.com');
+        return textoDigitado.toUpperCase().endsWith('.COM');
     }
 
     //Informar se a mensagem termina com ".br"
     function terminaBr(textoDigitado) {
-        return textoDigitado.endsWith('.br');
+        return textoDigitado.toUpperCase().endsWith('.BR');
     }
 
     //Mostrar a quarta letra da mensagem (posição 3)
@@ -211,6 +211,7 @@
         // Pega a mensagem bruta
         let mensagem = ipt_mensagem.value;
         let mensagembruta = ipt_mensagem.value;
+        let classificacao = "Mensagem comum";
 
         // Tira os espaços "inúteis"
         mensagem = semEspacosRedor(mensagem);
@@ -254,6 +255,7 @@
             //A mensagem contém um possível link.
             if (varTerminaCom == true || varTerminaBr == true) {
                 alert("A mensagem contém um possível link.");
+                classificacao = "Mensagem com link";
             }
 
             //Se a mensagem possuir a palavra "promoção" ou "grátis", exiba:
@@ -261,6 +263,7 @@
 
             if (varTemGratis == true || varTemPromocao == true) {
                 alert("Possível mensagem de spam detectada.");
+                classificacao = "Mensagem suspeita";
             }
 
             //Se a mensagem começar com "Eu", exiba:
@@ -352,6 +355,9 @@
         mensagem_min.innerHTML = varMensagemMinuscula;
 
         mensagem_formatada.innerHTML = mensagem;
+
+        // Exibir mensagem da classificação
+        div_classificacao.innerHTML = `<h1>Tipo da mensagem</h1>${classificacao}`; 
 
         // Exibir o resultado
         document.getElementById("div_mensagem").style.display = "block";
