@@ -88,7 +88,7 @@ header {
 .respostas {
     display: flex;
     flex-direction: row;
-    gap: 300px; 
+    width: 100%;
 }
 
 .resultado {
