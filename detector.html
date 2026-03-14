@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detector de mensagens suspeitas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body style="background-color: black;">
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <img src="img/detetive-logo.png"
+                    alt="">
+                <h1>Detector de<br>mensagens suspeitas</h1>
+            </div>
+        </header>
+
+        <div class="corpo-site">
+            <div class="entradas">
+                <label>Digite a sua mensagem:</label> <br>
+                <input type="text" id="ipt_mensagem"> <br>
+                <button id="btn_analisar" onclick="analisar()">Analisar mensagem</button>
+            </div>
+
+            <div class="div_mensagem" id="div_mensagem" style="display: none;">
+                <div class="analise"> <!--Tudo dentro de analise fica em coluna-->
+                    <div class="respostas"> <!--Td em resposta fica em linha mas com espaço-->
+                        <div class="pergunta">Tamanho da mensagem:</div> 
+                        <div class="resultado" id="tamanho_mensagem"></div>
+                    </div>
+
+                    <div class="respostas"> 
+                        <div class="pergunta">Começa com a palavra eu?</div> 
+                        <div class="resultado" id="comeca_eu"></div>
+                    </div>
+
+                    <div class="respostas">
+                        <div class="pergunta">Termina com ".com"?</div> 
+                        <div class="resultado" id="termina_com"></div>
+                    </div>
+
+                    <div class="respostas"> 
+                        <div class="pergunta">Termina com ".br"?</div> 
+                        <div class="resultado" id="termina_br"></div>
+                    </div>
+
+                    <div class="respostas">
+                        <div class="pergunta">Quarto caractere da mensagem:</div> 
+                        <div class="resultado" id="quarto_caractere"></div>
+                    </div>
+
+                    <div class="respostas"> 
+                        <div class="pergunta">Primeira letra da mensagem:</div> 
+                        <div class="resultado" id="primeira_letra"></div>
+                    </div>
+
+                    <div class="respostas">
+                        <div class="pergunta">Última letra da mensagem:</div> 
+                        <div class="resultado" id="ultima_letra"></div>
+                    </div>
+
+                    <div class="respostas">
+                        <div class="pergunta">Bob aparece na mensagem?</div> 
+                        <div class="resultado" id="tem_bob"></div>
+                    </div>
+
+                    <div class="respostas"> 
+                        <div class="pergunta">Índice da palavra Bob:</div> 
+                        <div class="resultado" id="onde_bob"></div>
+                    </div>
+
+                    <div class="respostas"> 
+                        <div class="pergunta">Mensagem completa em MAIÚSCULO:</div> 
+                        <div class="resultado" id="mensagem_caps"></div>
+                    </div>
+
+                    <div class="respostas">
+                        <div class="pergunta">Mensagem completa em minúsculo:</div> 
+                        <div class="resultado" id="mensagem_min"></div>
+                    </div>
+
+                    <div class="respostas">
+                        <div class="pergunta">Mensagem sem espaços no início e fim:</div> 
+                        <div class="resultado" id="mensagem_formatada"></div>
+                    </div>
+
+                </div>
+
+                <div class="classificacao"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+
+<script>
+    
+    //Mostrar o tamanho da mensagem
+    function tamanhoMensagem(textoDigitado){
+        return textoDigitado.length;
+    }
+
+    //Informar se a mensagem começa com a palavra "Eu"
+    function comecaEu(textoDigitado) {
+        return textoDigitado.startsWith('Eu ');
+    }
+
+    //Informar se a mensagem termina com ".com"
+    function terminaCom(textoDigitado) {
+        return textoDigitado.endsWith('.com');
+    }
+
+    //Informar se a mensagem termina com ".br"
+    function terminaBr(textoDigitado) {
+        return textoDigitado.endsWith('.br');
+    }
+
+    //Mostrar a quarta letra da mensagem (posição 3)
+    function quartaLetra(textoDigitado){
+        return textoDigitado[3] || "Texto curto demais para essa verificação";
+    }
+
+    //Mostrar a primeira letra da mensagem
+    function primeiraLetra(textoDigitado) {
+        return textoDigitado[0] || "Digite uma mensagem válida";
+    }
+
+    //Mostrar a última letra da mensagem
+    function ultimaLetra(textoDigitado) {
+        return textoDigitado[textoDigitado.length - 1];
+    }
+
+    //Mostrar a mensagem sem espaços no início e no fim
+    function semEspacosRedor (textoDigitado) { 
+        let inicioDoCorte = 0;
+        let fimDoCorte = textoDigitado.length;
+
+        // se começar com espaço
+        if (textoDigitado[0] == " "){
+            inicioDoCorte = 1;
+        }
+
+        if (textoDigitado[textoDigitado.length - 1] == " "){
+            fimDoCorte = textoDigitado.length - 1;
+        }
+
+        return textoDigitado.substring(inicioDoCorte, fimDoCorte);
+    }
+
+    /////////////////Add espaços no começo e no fim pra procurar a palavra bob/////////////////////
+    function addEspacosRedor(textoDigitado) {
+
+        // Primeiro tira todos os espaços das pontas e deixa tudo maiúsculo
+        let textoSemEspaco =  semEspacosRedor(textoDigitado).toUpperCase();
+
+        // Adiciona espaço no começo e no fim pra padronizar na hora de pesquisar
+        let textoComEspacos = " " + textoSemEspaco + " ";
+
+        return textoComEspacos;
+    }
+
+    //Informar se a palavra "bob" aparece na mensagem
+    function temBob(textoDigitado) {
+        let texto = addEspacosRedor(textoDigitado);
+
+        return texto.includes(' BOB ');
+    }
+
+    //Mostrar o índice onde a palavra "Bob" aparece
+    function ondeBob(textoDigitado) {
+        let texto = addEspacosRedor(textoDigitado);
+
+        return texto.indexOf(' BOB ') - 1;
+    }
+
+    //Mostrar a mensagem totalmente em MAIÚSCULO
+    function mensagemMaiuscula(textoDigitado) {
+        return textoDigitado.toUpperCase();
+    }
+
+    //Mostrar a mensagem totalmente em minúsculo
+    function mensagemMinuscula(textoDigitado) {
+        return textoDigitado.toLowerCase();
+    }
+
+    // Verifica se tem grátis
+    function temGratis(textoDigitado) {
+        let texto = addEspacosRedor(textoDigitado);
+
+        return texto.includes(' GRÁTIS ');
+    }
+
+    // Verifica se tem promoção
+    function temPromocao(textoDigitado) {
+        let texto = addEspacosRedor(textoDigitado);
+
+        return texto.includes(' PROMOÇÃO ');
+    }
+
+    ///////////////Função principal///////////////
+
+    function analisar() {
+        // Pega a mensagem bruta
+        let mensagem = ipt_mensagem.value;
+
+        // Tira os espaços "inúteis"
+        mensagem = semEspacosRedor(mensagem);
+
+        // Pegar todos os resultados
+        let varTamanhoMensagem = tamanhoMensagem(mensagem);
+        let varComecaEu = comecaEu(mensagem);
+        let varTerminaCom = terminaCom(mensagem);
+        let varTerminaBr = terminaBr(mensagem);
+        let varQuartaLetra = quartaLetra(mensagem);
+        let varPrimeiraLetra = primeiraLetra(mensagem);
+        let varUltimaLetra = ultimaLetra(mensagem);
+        let varTemBob = temBob(mensagem);
+        let varOndeBob = ondeBob(mensagem);
+        let varMensagemMaiuscula = mensagemMaiuscula(mensagem);
+        let varMensagemMinuscula = mensagemMinuscula(mensagem);
+
+        let varTemGratis = temGratis(mensagem);
+        let varTemPromocao = temPromocao(mensagem);
+
+        // Fazer as validações
+        //Se o campo estiver vazio (ou somente com espaços), exiba:
+        //Digite uma mensagem válida.
+        if (mensagem == ""){
+            alert("Digite uma mensagem válida");
+        }
+
+        //Se a mensagem tiver menos de 10 caracteres, exiba:
+        //Mensagem muito curta para análise.
+        else if (varTamanhoMensagem < 10){
+            alert("Mensagem muito curta para análise");
+        }
+
+        //Se a mensagem contiver a palavra "bob", exiba:
+        //Atenção: usuário Bob mencionado na mensagem.
+        else if (varTemBob == true) {
+            alert("Usuário Bob mencionado na mensagem");
+        }
+
+        //Se a mensagem terminar com .com ou .br, exiba:
+        //A mensagem contém um possível link.
+        else if (varTerminaCom == true || varTerminaBr == true) {
+            alert("A mensagem contém um possível link.");
+        }
+
+        //Se a mensagem possuir a palavra "promoção" ou "grátis", exiba:
+        //Possível mensagem de spam detectada.
+
+        else if (varTemGratis == true || varTemPromocao == true) {
+            alert("Possível mensagem de spam detectada.");
+        }
+
+        //Se a mensagem começar com "Eu", exiba:
+        //A mensagem parece estar escrita em primeira pessoa.
+        else if (varComecaEu == true) {
+            alert("A mensagem parece estar escrita em primeira pessoa.");
+        }
+
+        // Exibir e enviar pra div referente
+        tamanho_mensagem.innerHTML = varTamanhoMensagem;
+
+        comeca_eu.innerHTML = varComecaEu;
+
+        termina_com.innerHTML = varTerminaCom;
+
+        termina_br.innerHTML = varTerminaBr;
+
+        quarto_caractere.innerHTML = varQuartaLetra;
+
+        primeira_letra.innerHTML = varPrimeiraLetra;
+
+        ultima_letra.innerHTML = varUltimaLetra;
+
+        tem_bob.innerHTML = varTemBob;
+
+        onde_bob.innerHTML = varOndeBob;
+
+        mensagem_caps.innerHTML = varMensagemMaiuscula;
+
+        mensagem_min.innerHTML = varMensagemMinuscula;
+
+        mensagem_formatada.innerHTML = mensagem;
+
+
+        document.getElementById("div_mensagem").style.display = "block";
+
+    }
+
+
+</script>
